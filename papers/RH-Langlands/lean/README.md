@@ -1,0 +1,2 @@
+# Independent Lean workspace reservation
+Do not copy an unrelated RH proof or a generic lemma to this workspace. Recover the exact original author-associated source, check repository/commit and its actual Lean/Mathlib versions, then pin dependencies and build independently. Preserve all logs and existing master environment. No paper-specific Lean source or successful build is established for this candidate.
