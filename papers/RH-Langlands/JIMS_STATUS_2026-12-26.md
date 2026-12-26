@@ -1,0 +1,7 @@
+# JIMS history checkpoint — 26 December 2026
+
+Checked the author's signed-in Informatics Journals account twice (approximately 15:10 and 15:16 IST). My Submissions lists **one** record (Showing 1–1, no subsequent page): `6b0c45939ded6fbde01a8d9e`, 29 November 2026, Fg-Primary — RIEMANN–RAMANUJAN–2D DAVS–GRASSMANN–3F(RAH)–(RRDFg). The dashboard showed total 1, submitted 0. The tracking header shows 'Submitted: 11/29/2026' and 'Current phase: Submitted', but explicit Details Status is Draft, list offers Continue Draft, and edit view says 'Draft loaded. Continue editing and submit when ready.' Journal and section were unselected, and navigation to References & Files returned 'Please select a section.' The four declaration checkboxes were unchecked when the draft view initially loaded. No declarations checked, no changes saved, no draft deleted. Later RH_JIMS_V1.2 dated 22 December is not present in this account. No additional submitted record or JIMS receipt was found. This finding is limited to the inspected account; it is not evidence of a completed earlier submission.
+
+Portal: https://informaticsjournals.com/author/my-submissions . Tracking record: https://informaticsjournals.com/author/submission/6b0c45939ded6fbde01a8d9e .
+
+JRMS 2455/RH parent and 2475/BSD remain separately confirmed by receipt, but current JRMS disposition was not verified: the separate JRMS portal still showed its login form. No RSOS submission for V1.2 has been made. Overlap and authorship/disclosure review remain outstanding.
