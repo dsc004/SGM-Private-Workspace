@@ -1,0 +1,294 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype,xcolor,fancyhdr}
+\usepackage[margin=27mm,top=28mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage[hyphens]{url}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{15334A}
+\definecolor{sea}{HTML}{09665F}
+\hypersetup{colorlinks=true,linkcolor=sea,citecolor=sea,urlcolor=sea,pdfauthor={Dhaval S. Chaudhari}}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\sffamily\color{ink}D. S. Chaudhari}\rhead{\small\sffamily\color{ink}\running}
+\lfoot{\footnotesize\sffamily\color{ink}Author review draft\quad /\quad 26 December 2026}
+\rfoot{\sffamily\thepage}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{3pt}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\e}{\mathrm e}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\heading}[2]{\noindent{\color{sea}\small\sffamily\bfseries #1}\par\vspace{7pt}
+\noindent{\color{ink}\LARGE\bfseries #2\par}\vspace{9pt}
+\noindent\textbf{Dhaval S. Chaudhari}\\
+{\small PHYSMATICS Research and Development Division, Surat, Gujarat, India\\
+\href{mailto:dsc004@gmail.com}{dsc004@gmail.com}}\par\vspace{8pt}}
+\raggedbottom
+\newcommand{\running}{Quadratic displacement of zeta zeros}
+
+% Additional typesetting only for the certified Lean source appendix.
+\usepackage{listings}
+\lstdefinestyle{certlean}{
+ basicstyle=\ttfamily\scriptsize,
+ columns=fullflexible,keepspaces=true,breaklines=true,breakatwhitespace=true,
+ showstringspaces=false,frame=single,rulecolor=\color{ink!30},
+ framerule=.3pt,aboveskip=4pt,belowskip=6pt,
+ literate=
+  {ℝ}{{\ensuremath{\mathbb R}}}1
+  {ℕ}{{\ensuremath{\mathbb N}}}1
+  {ℤ}{{\ensuremath{\mathbb Z}}}1
+  {≤}{{\ensuremath{\le}}}1
+  {≠}{{\ensuremath{\ne}}}1
+  {∧}{{\ensuremath{\land}}}1
+  {·}{{\ensuremath{\cdot}}}1
+  {₁}{{\ensuremath{_1}}}1
+  {₂}{{\ensuremath{_2}}}1
+  {₃}{{\ensuremath{_3}}}1
+}
+\begin{document}
+\heading{ANALYTIC NUMBER THEORY\quad /\quad MSC 2020\enspace 11M26, 11M06}
+{Quadratic displacement of zeta zeros\\and the Balazard--Saias--Yor integral}
+\noindent\textbf{Abstract.}
+We compare a weighted sum of squared horizontal displacements of the nontrivial zeta zeros with the logarithmic integral of Balazard, Saias and Yor. Removing a verified initial segment of the critical line leaves an explicit positive mass. This mass controls the quadratic residual from below in terms of the square of the integral. The reverse estimate is linear. We give a second expression on the quotient by reflection, including its multiplicities, and an area integral with a finite-height error bound. The inequalities require no global zero-location theorem. We isolate the exact consequence of invoking a separately reported formal proof of the Riemann hypothesis.
+
+\noindent\small\textbf{Keywords.} Riemann zeta function, zero distribution, critical line, logarithmic integral.\normalsize
+
+\section{The comparison}
+For the trivial Hecke character $\pi_0$ over $\Q$, the degree-one Euler product is $L(s,\pi_0)=\zeta(s)$ for $\Re s>1$. We work with its entire completion
+\[
+ \xi(s)=\tfrac12s(s-1)\pi^{-s/2}\Gamma(s/2)\zeta(s).
+\]
+Write $\rho=\beta+i\gamma$ for its zeros, counted with multiplicity and with both signs of $\gamma$. The quantities to compare are
+\begin{equation}
+ D=\sum_\rho\frac{(\beta-1/2)^2}{1+|\rho|^2},\qquad
+ B=\frac1{2\pi}\int_{-\infty}^\infty
+ \frac{\log|\zeta(1/2+it)|}{1/4+t^2}\dd t .
+ \label{eq:db}
+\end{equation}
+The integral is understood as in \cite{bsy}. Its summands in the zero formula below are linear to first order in a small displacement. Those of $D$ are quadratic. The comparison therefore needs a bound for the total weight of the possible displaced zeros.
+
+Let $T\ge1$ be a height through which all zeros have been verified to lie on the line. A value as small as $T=1$ suffices for the argument, and much larger choices are available \cite{pt}. Write $a=T^2+1/4$, let $\gamma_{\rm E}$ denote Euler's constant and put
+\begin{equation}
+ S_T=2+\gamma_{\rm E}-\log(4\pi)
+       -\sum_{|\gamma|\le T}\frac1{1/4+\gamma^2},\qquad
+ C(a)=\frac{4a}{a+1}\left(1-\frac1{2a}\right)
+                      \left(1-\frac1{4a^2}\right)^2 .
+ \label{eq:mass}
+\end{equation}
+The finite subtraction uses the complete multiset through $T$. A certification of location alone does not supply its numerical value.
+
+\newpage
+\begin{theorem}\label{th:main}
+For every such $T$, $S_T>0$ and
+\begin{equation}
+ \boxed{\quad C(a) B^2\le S_T D,\qquad 0\le D\le B.\quad}
+ \label{eq:main}
+\end{equation}
+If $0<\eta<1/2$ and $H>T$, even one zero with $|\beta-1/2|\ge\eta$ and $|\gamma|\le H$ forces
+\[
+ B\ge D\ge\frac{4\eta^2}{H^2+3/2}.
+\]
+\end{theorem}
+\begin{proof}
+The Riemann--von Mangoldt estimate $N(U)=O(U\log U)$ for positive ordinates gives convergence of $D$ by dyadic summation. The classical Hadamard product of $\xi$ gives
+\begin{equation}
+ \sum_\rho\frac{1}{\rho(1-\rho)}
+ =\frac{\xi'}{\xi}(1)-\frac{\xi'}{\xi}(0)
+ =2+\gamma_{\rm E}-\log(4\pi).
+ \label{eq:xi}
+\end{equation}
+Indeed subtraction cancels the exponential factor and the convergence corrections. Reflection doubles the logarithmic derivative at one. Substituting $\zeta(1+h)=h^{-1}+\gamma_{\rm E}+O(h)$ and
+$\Gamma'(1/2)/\Gamma(1/2)=-\gamma_{\rm E}-2\log 2$ evaluates it \cite{titch}. The sum in \eqref{eq:xi} converges absolutely.
+
+Set $x=\beta-1/2$ and $A=1/4+x^2+\gamma^2$. Then $|\rho|^2=A+x$, $|1-\rho|^2=A-x$ and
+\begin{equation}
+ \Re\frac1{\rho(1-\rho)}
+ =\frac{A-2x^2}{A^2-x^2}
+ \ge \frac{1-1/(2a)}{A}\qquad (|\gamma|>T).
+ \label{eq:real}
+\end{equation}
+Infinitely many zeros remain above $T$, giving strict positivity. Pair each zero to the right of the line with $1-\bar\rho$. In what follows $\sum_+$ denotes the right-hand zeros only, still with both signs of the ordinate. Discarding the nonnegative contributions of the remaining on-line zeros gives
+\begin{equation}
+ H_+=\sum_+\frac1A\le\frac{S_T}{2(1-1/(2a))}.
+ \label{eq:weight}
+\end{equation}
+By the theorem of Balazard, Saias and Yor \cite{bsy}, $B=\sum_+\log|\rho/(1-\rho)|$. The contributions to $B$ and $D$ indexed by each right-hand zero are respectively
+\begin{equation}
+ b=\operatorname{arctanh}(x/A),\qquad
+ d=x^2\left(\frac1{1+A+x}+\frac1{1+A-x}\right)
+ =\frac{2x^2(1+A)}{(1+A)^2-x^2}.
+ \label{eq:pair}
+\end{equation}
+Since $0<x<1/2$ we have
+\[
+ \frac{2a}{a+1}\frac{x^2}{A}\le d\le\frac{2x^2}{A}
+ \le\frac{x}{A}\le b\le\frac{x/A}{1-1/(4a^2)}.
+\]
+The upper estimate for $d$ uses $1+A-x^2>0$ and the last estimate integrates $(1-t^2)^{-1}$ from $0$ to $x/A$.
+
+By Cauchy--Schwarz,
+\[
+ (1-1/(4a^2))^2 B^2\le H_+\sum_+ x^2/A
+ \le \frac{S_T}{2(1-1/(2a))}\frac{a+1}{2a}D.
+\]
+This proves \eqref{eq:main} without dividing by $B$ or $D$. For the last claim a displaced zero yields two reflected pairs at opposite ordinates. Each contributes at least $2x^2/(1+A)$ and $1+A\le H^2+3/2$.
+\end{proof}
+
+\section{The reflection quotient}
+The reduction $w=s(1-s)$ identifies a pair of reflected arguments. Its effect on multiplicities matters because the weight in $D$ is asymmetric in those arguments.
+
+\begin{theorem}\label{th:q}
+There is a unique entire $Q$ with $\xi(s)=Q(s(1-s))$. For a zero $w$ of $Q$ put
+\[
+ v=w-1/4,\qquad p=|v|,\qquad X=\tfrac12(p-\Re v),\qquad A_w=1/4+p.
+\]
+Then, counting each zero of $Q$ with its own multiplicity,
+\begin{equation}
+ D=\sum_{Q(w)=0}\frac{2X(1+A_w)}{(1+A_w)^2-X}.
+ \label{eq:q}
+\end{equation}
+In particular, writing $\delta=\operatorname{dist}(w,[1/4,\infty))$, one has
+$\delta^2/(4p)\le X\le\delta^2/p$.
+\end{theorem}
+\begin{proof}
+The function $\xi(1/2+z)$ is even. Its Taylor series $\sum c_{2j}z^{2j}$ gives $Q(w)=\sum c_{2j}(1/4-w)^j$ of infinite radius. Surjectivity of the quadratic map gives uniqueness. There is no zero at the branch point since the alternating eta series is positive at $1/2$ and $1-2^{1/2}\ne0$. Each zero of $Q$ thus has two distinct preimages with the same multiplicity. For $z=x+i\gamma$ one has $v=-z^2$, $p=x^2+\gamma^2$ and $X=x^2$. Their squared moduli are $A_w\pm x$, which proves \eqref{eq:q}. Here the preimage pair is $\rho,1-\rho$, whereas \eqref{eq:pair} paired equal heights. The weights depend only on the squared ordinate.
+
+If $\Re v\ge0$ then $X=\delta^2/[2(p+\Re v)]$. If $\Re v<0$, $\delta=p$ and $p/2<X\le p$. These cases prove the distance bounds.
+\end{proof}
+
+\noindent\textbf{A symmetry check.}
+The synthetic even polynomial $((z-1/4)^2+4)((z+1/4)^2+4)$ has conjugation and reflection symmetry. Its four roots give $X=1/16$, although $ (x+i\gamma)(-x+i\gamma)<0$ at each reflected pair. The product sign cannot replace a localization argument.
+
+\section{A compact area test}
+Choose a radial smooth cutoff $\chi$ equal to one on $|s|\le1$ and zero for $|s|\ge2$, nonincreasing in radius and taking values in $[0,1]$. For $R\ge2$ put
+\[
+ \phi_R(s)=\chi(s/R)\frac{(\Re s-1/2)^2}{1+|s|^2},
+ \qquad I_R=\frac{1}{2\pi}\int_{\C}\log|\xi(s)|\,\Delta\phi_R(s)\dd A(s),
+\]
+where $\Delta$ is the planar Laplacian and $\mathrm dA$ is area measure.
+\begin{corollary}
+$0\le I_R\uparrow D$ and $D-I_R=O((\log R)/R)$. Thus $D=0$ exactly when every $I_R$ vanishes.
+\end{corollary}
+\begin{proof}
+At a zero of multiplicity $k$, the logarithm is $k\log|s-\rho|$ plus a harmonic term locally. The flux of $\nabla\log|s-\rho|$ on a small circle is $2\pi$. Testing the resulting distributional Laplacian against $\phi_R$ gives $I_R=\sum_\rho\phi_R(\rho)$. Monotone convergence proves the limit. The omitted zeros satisfy $|\gamma|>R/2$. On $U<|\gamma|\le2U$ the contribution is $O(\log(2U)/U)$ by the zero count. Sum over $U=2^jR/2$.
+\end{proof}
+The integrand can change sign. Sampling it at finitely many points cannot certify exact vanishing. An upper bound $I_R=o(1)$ along an unbounded sequence would suffice by monotonicity.
+
+\newpage
+\begingroup\small
+\section{What the external theorem supplies}
+The source of the horizontal displacement criterion is the author's degree-one residual manuscript. Its reflection quotient was recorded separately \cite{prior}. In the terminology of CUMS-GEN 4D, the forward calculation keeps $x^2$ and the reverse calculation recovers its vanishing from a sum with positive weights. The two operations use the same multiset of zeros.
+
+The family 384 formal statement \cite{oai,mit} asserts that every zero of $\zeta$ other than the trivial negative even zeros, with $s\ne1$, has real part $1/2$. Its identifier is
+\begin{center}\small\texttt{OAI.NumberTheory.ExtendedRiemannHypothesis.riemannHypothesis}.\end{center}
+For a zero of $\xi$ in the strip the prefactor of $\zeta$ is finite and nonzero, so both exclusions hold. Applying this external statement gives $x=0$ term by term. Consequently
+\[
+ D=B=I_R=0\quad(R\ge2),\qquad Z(Q)\subset(1/4,\infty).
+\]
+Conversely $D=0$ forces $x=0$ at each zero, and any zero of $Q$ in the indicated interval has preimages $1/2\pm i\sqrt{w-1/4}$. The real-root condition, $D=0$, and RH are therefore equivalent. None of the comparison inequalities by itself forces their common vanishing.
+
+\section{Scope and provenance}
+The comparison can be used with upper bounds in either direction. For instance, if $B\le b_0$ then no displaced zero through $H$ can have $|x|>\tfrac12\sqrt{b_0(H^2+3/2)}$. If $D\le d_0$ then $B\le\sqrt{S_Td_0/C(a)}$. These are deductions from bounds, not a proposed numerical verification of all heights. The external zero-location theorem enters only in the preceding application. The verification record concerns the cited formal statement, and no formal verification of the present estimates is claimed.
+
+\paragraph{Research record.} In \emph{The Tesseract DEV-Model Project} (November 2026, pp. 47--49), the proposed spectral functional has the form $F=\nu^2 W$. Here $\nu=x$ and $W_0(s)=(1+|s|^2)^{-1}>0$ give an explicit analytic residual $F_0=\nu^2W_0$. The external theorem implies $F_0(\rho)=0$ at every zero. No identity between $F_0$ and the proposed operator limit is assumed or proved.
+\paragraph{AI assistance.} OpenAI ChatGPT assisted with the mathematical development of the comparison bounds, the area test, source checking, drafting and typesetting. The external formal result has separate attribution below.
+
+\begin{thebibliography}{9}\small\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+\bibitem{bsy} M. Balazard, E. Saias and M. Yor, Notes sur la fonction $\zeta$ de Riemann, 2, \emph{Adv. Math.} \textbf{143} (1999), 284--287.
+\bibitem{titch} E. C. Titchmarsh, \emph{The Theory of the Riemann Zeta-Function}, 2nd ed., revised by D. R. Heath-Brown, Clarendon Press, Oxford, 1986.
+\bibitem{pt} D. Platt and T. Trudgian, The Riemann hypothesis is true up to $3\cdot10^{12}$, \emph{Bull. Lond. Math. Soc.} \textbf{53} (2021), 792--797. \href{https://doi.org/10.1112/blms.12460}{doi:10.1112/blms.12460}.
+\bibitem{prior} D. S. Chaudhari, \emph{The Riemann hypothesis as a degree-one Langlands L-function}, draft v1.2, 22 December 2026, and \emph{From square roots to the Riemann hypothesis}, chs. 10--12, 25 December 2026. Author's research notes.
+\bibitem{oai} OpenAI, \emph{The extended Riemann hypothesis for Dedekind zeta functions}, preprint dated 11 December 2026, family 384. \href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/docs/384.md}{Formal scope and manuscript links at revision 0a7d702ba75d}.
+\bibitem{mit} A. V. Sutherland, \emph{The extended Riemann hypothesis}, formal verification record, MIT, updated 24 December 2026. \url{https://math.mit.edu/~drew/erh/}.
+\end{thebibliography}
+\endgroup
+\clearpage
+\appendix
+\section{Formal verification of selected substatements}
+\noindent\textbf{Verification record: 7/7 compiled checks passed.} The source was compiled on 26 December 2026 in an isolated Lean 4 project, using Lean 4.19.0 (compiler revision \texttt{6caaee842e94}) and the pinned Mathlib revision below. Each file was checked independently using \texttt{lake env lean} and audited using \texttt{\#print axioms}.
+\begin{description}\small
+\item[Source commit] \texttt{019c3827c4479b8317e620180b2ddd508a36a5d7}
+\item[Mathlib revision] \texttt{c44e0c8ee63ca166450922a373c7409c5d26b00b}
+\item[Execution] GitHub Actions run 51950281720, job 160620425049 (private author archive; the raw Lean files accompany this review package). Both RH and BSD jobs concluded successfully.
+\item[Axiom audit] Only the listed standard axioms were used: \texttt{propext}, \texttt{Quot.sound} and, where noted, \texttt{Classical.choice}. No successful declaration depends on \texttt{sorryAx}.
+\end{description}
+\noindent\textbf{Scope.} The analytic statements in Theorems 1--2 and Corollary 3 remain outside this certification: zero counting and convergence, the Hadamard and Balazard--Saias--Yor identities, analytic bounds, complete zero multiplicities and the quotient map, distributional Laplacian and area-integral convergence, and the separate external RH theorem and its correspondence. The 16 analytical dependency entries in the research registry are not certified by the algebraic checks. The tests on synthetic pairs remain finite numerical checks; they are not a zero-location proof.
+\paragraph{Attribution.} OpenAI ChatGPT prepared the formal substatement translations, proof scripts and CI configuration, and checked the execution logs. This supplements the AI-assistance declaration in the main manuscript. It does not transfer the external formal theorem into this project.
+\subsection{Certified statements and their scope}
+\par\noindent\textbf{\texttt{RH\_L01}} --- Counterpart-product algebra. \emph{historical counterpart construction.} \textbf{PASS.} Dependencies: \texttt{propext}, \texttt{Quot.sound}, \texttt{Classical.choice}.
+\par\noindent\textbf{\texttt{RH\_L02}} --- Nonnegativity of squared displacement. \emph{Eq. (1), numerator.} \textbf{PASS.} Dependencies: \texttt{propext}, \texttt{Quot.sound}, \texttt{Classical.choice}.
+\par\noindent\textbf{\texttt{RH\_L03}} --- Rigidity for one strictly positive weight. \emph{Eq. (1), pointwise implication only.} \textbf{PASS.} Dependencies: \texttt{propext}, \texttt{Quot.sound}, \texttt{Classical.choice}.
+\par\noindent\textbf{\texttt{RH\_L04}} --- Expansion of the two squared moduli. \emph{Theorem 1, proof.} \textbf{PASS.} Dependencies: \texttt{propext}, \texttt{Quot.sound}, \texttt{Classical.choice}.
+\par\noindent\textbf{\texttt{RH\_L05}} --- Recovery of the squared displacement from scalar components. \emph{Theorem 2, given component formulas.} \textbf{PASS.} Dependencies: \texttt{propext}, \texttt{Quot.sound}, \texttt{Classical.choice}.
+\par\noindent\textbf{\texttt{RH\_L06}} --- Rational pair-sum identity with nonzero denominators. \emph{Eq. (7).} \textbf{PASS.} Dependencies: \texttt{propext}, \texttt{Quot.sound}, \texttt{Classical.choice}.
+\par\noindent\textbf{\texttt{RH\_L07}} --- Elementary inequality on the half interval. \emph{Eq. (7).} \textbf{PASS.} Dependencies: \texttt{propext}, \texttt{Quot.sound}, \texttt{Classical.choice}.
+\clearpage
+\subsection{Exact certified Lean source listings}
+The following source is reproduced from the checked Git commit. Display wrapping does not modify the underlying files. Each file includes its own axiom-audit command.
+\par\noindent\textbf{\texttt{RH\_L01.lean}}
+\begin{lstlisting}[style=certlean]
+import Mathlib
+set_option autoImplicit false
+theorem RH_L01 (x : ℝ) : (1/2+x)*(1/2-x) = 1/4-x^2 := by ring
+#print axioms RH_L01
+\end{lstlisting}
+\par\noindent\textbf{\texttt{RH\_L02.lean}}
+\begin{lstlisting}[style=certlean]
+import Mathlib
+set_option autoImplicit false
+theorem RH_L02 (x : ℝ) : 0 ≤ x^2 := sq_nonneg x
+#print axioms RH_L02
+\end{lstlisting}
+\par\noindent\textbf{\texttt{RH\_L03.lean}}
+\begin{lstlisting}[style=certlean]
+import Mathlib
+set_option autoImplicit false
+theorem RH_L03 (x w : ℝ) (hw : 0 < w) (h : x^2*w = 0) : x = 0 := by
+  rcases mul_eq_zero.mp h with hx | hw0
+  · rw [pow_two] at hx
+    rcases mul_eq_zero.mp hx with h | h <;> exact h
+  · exact (ne_of_gt hw hw0).elim
+#print axioms RH_L03
+\end{lstlisting}
+\par\noindent\textbf{\texttt{RH\_L04.lean}}
+\begin{lstlisting}[style=certlean]
+import Mathlib
+set_option autoImplicit false
+theorem RH_L04 (x g : ℝ) : (1/2+x)^2+g^2 = (1/4+x^2+g^2)+x ∧ (1/2-x)^2+g^2 = (1/4+x^2+g^2)-x := by
+  constructor <;> ring
+#print axioms RH_L04
+\end{lstlisting}
+\par\noindent\textbf{\texttt{RH\_L05.lean}}
+\begin{lstlisting}[style=certlean]
+import Mathlib
+set_option autoImplicit false
+theorem RH_L05 (x g : ℝ) : ((x^2+g^2)-(g^2-x^2))/2 = x^2 := by ring
+#print axioms RH_L05
+\end{lstlisting}
+\par\noindent\textbf{\texttt{RH\_L06.lean}}
+\begin{lstlisting}[style=certlean]
+import Mathlib
+set_option autoImplicit false
+theorem RH_L06 (x A : ℝ) (h₁ : 1+A+x ≠ 0) (h₂ : 1+A-x ≠ 0) :
+    x^2 * (1/(1+A+x)+1/(1+A-x)) = 2*x^2*(1+A)/((1+A)^2-x^2) := by
+  have h₃ : (1+A)^2-x^2 ≠ 0 := by
+    rw [show (1+A)^2-x^2 = (1+A+x)*(1+A-x) by ring]
+    exact mul_ne_zero h₁ h₂
+  field_simp
+  <;> ring
+#print axioms RH_L06
+\end{lstlisting}
+\par\noindent\textbf{\texttt{RH\_L07.lean}}
+\begin{lstlisting}[style=certlean]
+import Mathlib
+set_option autoImplicit false
+theorem RH_L07 (x : ℝ) (hx : 0 ≤ x) (h : x ≤ 1/2) : 2*x^2 ≤ x := by
+  nlinarith [mul_nonneg hx (sub_nonneg.mpr h)]
+#print axioms RH_L07
+\end{lstlisting}
+\end{document}

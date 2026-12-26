@@ -1,0 +1,306 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype,xcolor,fancyhdr}
+\usepackage[margin=27mm,top=28mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage[hyphens]{url}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{15334A}
+\definecolor{sea}{HTML}{09665F}
+\hypersetup{colorlinks=true,linkcolor=sea,citecolor=sea,urlcolor=sea,pdfauthor={Dhaval S. Chaudhari}}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\sffamily\color{ink}D. S. Chaudhari}\rhead{\small\sffamily\color{ink}\running}
+\lfoot{\footnotesize\sffamily\color{ink}Author review draft\quad /\quad 26 December 2026}
+\rfoot{\sffamily\thepage}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{3pt}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\e}{\mathrm e}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\heading}[2]{\noindent{\color{sea}\small\sffamily\bfseries #1}\par\vspace{7pt}
+\noindent{\color{ink}\LARGE\bfseries #2\par}\vspace{9pt}
+\noindent\textbf{Dhaval S. Chaudhari}\\
+{\small PHYSMATICS Research and Development Division, Surat, Gujarat, India\\
+\href{mailto:dsc004@gmail.com}{dsc004@gmail.com}}\par\vspace{8pt}}
+\raggedbottom
+\usepackage{lineno}
+\newcommand{\running}{Central moments and rational point subgroups}
+\newcommand{\ord}{\operatorname{ord}}
+
+% Additional typesetting only for the certified Lean source appendix.
+\usepackage{listings}
+\lstdefinestyle{certlean}{
+ basicstyle=\ttfamily\scriptsize,
+ columns=fullflexible,keepspaces=true,breaklines=true,breakatwhitespace=true,
+ showstringspaces=false,frame=single,rulecolor=\color{ink!30},
+ framerule=.3pt,aboveskip=4pt,belowskip=6pt,
+ literate=
+  {ℝ}{{\ensuremath{\mathbb R}}}1
+  {ℕ}{{\ensuremath{\mathbb N}}}1
+  {ℤ}{{\ensuremath{\mathbb Z}}}1
+  {≤}{{\ensuremath{\le}}}1
+  {≠}{{\ensuremath{\ne}}}1
+  {∧}{{\ensuremath{\land}}}1
+  {·}{{\ensuremath{\cdot}}}1
+  {₁}{{\ensuremath{_1}}}1
+  {₂}{{\ensuremath{_2}}}1
+  {₃}{{\ensuremath{_3}}}1
+}
+\begin{document}
+\linenumbers
+\heading{RESEARCH ARTICLE\quad /\quad NUMBER THEORY}
+{Bounding missing rank by a modular moment\\and a certificate at conductor 389}
+
+\noindent\textbf{Abstract.}
+Given independent rational points on an elliptic curve, can one exclude another independent direction without knowing the full regulator? We combine a lower bound from the known points with an upper bound from a single nonzero modular moment. The conversion from analytic order to algebraic rank uses an explicitly identified external theorem. For the curve $y^2+y=x^3+x^2-2x$, we certify two independent points by finite reduction and enclose the second half-Mellin moment between 2.356638 and 2.410361 using rational interval arithmetic. A classical low-rank theorem then gives analytic order two without the general rank theorem. We also bound the error in a height-theta product for a subgroup of arbitrary index. This separates a missing rank direction from a finite index, which the limiting exponent cannot detect.
+
+\noindent\small\textbf{Keywords.} Elliptic curves, Birch and Swinnerton-Dyer conjecture, modular forms, interval arithmetic, canonical height.\normalsize
+
+\section{The question with incomplete point data}
+Let $E/\Q$ have conductor $N$. Write $r=\mathrm{rank}\,E(\Q)$ and $m=\ord_{s=1}L(E,s)$. Suppose we know $d$ independent points modulo torsion. They generate a lattice $H$ in the free quotient. We seek an upper bound for $r-d$ without assuming that the given points span the rational vector space.
+
+A previous analysis \cite{prior} used the full height lattice to express the difference $m-r$ as a limiting exponent. For a subgroup the same construction measures $m-d$. The two integers differ by $r-d$, so replacing a basis with a list of points changes the question. Here we give a finite test using one moment, an explicit approximation estimate and an example with independently reproducible arithmetic. The example is a known curve \cite{lmfdb}. The purpose is to provide an auditable enclosure, not a new rank record.
+
+\paragraph{External input W.}
+For every elliptic curve over $\Q$ the order of its continued $L$-series at one equals the rank of its rational points. We use W by attribution to the family 386 statement \cite{oai,mit}. Each use is marked. The arithmetic of the example and the bounds for its analytic order are independent of W.
+
+\section{A single moment as an upper bound}
+By modularity \cite{mod}, write $f_E(z)=\sum_{n\ge1}a_n\exp(2\pi inz)$ for the normalized newform. Set $\alpha=2\pi/\sqrt N$ and
+\begin{equation}
+ \Lambda_E(s)=\alpha^{-s}\Gamma(s)L(E,s),\qquad
+ \mu_k=\int_1^\infty f_E(it/\sqrt N)(\log t)^k\dd t.
+ \label{eq:mu}
+\end{equation}
+\noindent The completed function satisfies $\Lambda_E(1+u)=w\Lambda_E(1-u)$, where $w=\pm1$. We call $k$ admissible when $(-1)^k=w$.
+
+\begin{theorem}\label{th:moment}
+Suppose $k$ is admissible and a rigorous interval for $\mu_k$ excludes zero. Then $m\le k$. With W, one has
+\begin{equation}
+ 0\le r-d\le k-d,\qquad r\equiv k\pmod 2.
+ \label{eq:rank}
+\end{equation}
+In particular, $k=d$ certifies that $H$ has finite index in the free quotient. No index value follows from this argument.
+\end{theorem}
+\begin{proof}
+In the absolute convergence region the Mellin integral over $(0,\infty)$ is $\Lambda_E(s)$. In the portion below one change $t$ to $1/t$ and use $f_E(i/(t\sqrt N))=wt^2 f_E(it/\sqrt N)$. This gives
+\begin{equation}
+ \Lambda_E(1+u)=\int_1^\infty f_E(it/\sqrt N)(t^u+wt^{-u})\dd t
+ =2\sum_{(-1)^j=w}\frac{\mu_j}{j!}u^j .
+ \label{eq:split}
+\end{equation}
+Exponential decay dominates the integrand and all its derivatives on compact $u$-sets. The factor $\alpha^{-s}\Gamma(s)$ is regular and nonzero at one, so $m$ is the first admissible index with nonzero moment. Thus $m\le k$ and $m\equiv k\pmod 2$. Independence gives $d\le r$. W now gives \eqref{eq:rank}. A full-dimensional subgroup of a finitely generated free abelian group has finite index.
+\end{proof}
+
+\paragraph{Why one interval suffices.}
+No numerical test for exact zero of a lower derivative is needed when $k=d$ and W is used. Indeed $m=r\ge d$ rules out each lower admissible coefficient. Conversely, a computed enclosure containing zero gives no upper bound by this test. If $d>k$, the inputs would be inconsistent with W.
+
+\paragraph{Matching the formal statement.}
+The theorem \texttt{WeierstrassCurve.Affine.Rat.weakBSD} supplies a meromorphic continuation agreeing with the curve's series for $\Re s>3/2$ and identifies its order at one with the integer module rank. Uniqueness of continuation identifies its meromorphic germ with that of the modular $L$-function. Finite generation identifies the module rank with the dimension after tensoring with $\Q$. Hence the two ranks in W have precisely the normalizations used here.
+
+\section{Error bound for the subgroup product}
+Let $M$ be the positive definite Gram matrix for the canonical height on a basis of $H$, $R_H=\det M$, and $\Theta_H(v)=\sum_{b\in\Z^d}\exp(-\pi v b^t M b)$. Define
+\[
+ P_H(u)=\sqrt{R_H}\,\Theta_H(u^2)\Lambda_E(1+u),\qquad u>0.
+\]
+When $d=0$ take the determinant and theta factor to be one. For $d>0$ let $\lambda>0$ be a lower bound for the smallest eigenvalue of $M^{-1}$.
+
+\begin{theorem}\label{th:err}
+Write $c_m=2\mu_m/m!$. For $0<u\le1$ put $q=\exp(-\pi\lambda/u^2)$, $B_H=((1+q)/(1-q))^d-1$ (zero for $d=0$), and define
+\begin{equation}
+ A_m=\frac{2}{(m+2)!}\int_1^\infty |f_E(it/\sqrt N)|\, t(\log t)^{m+2}\dd t .
+\end{equation}
+Then
+\begin{equation}
+ \left|u^{d-m}P_H(u)-c_m\right|
+ \le |c_m|B_H+(1+B_H)A_m u^2 .
+ \label{eq:error}
+\end{equation}
+In particular $\lim_{u\downarrow0}\log|P_H(u)|/\log u=m-d$.
+\end{theorem}
+\begin{proof}
+Poisson summation gives
+\[
+ u^d\sqrt{R_H}\,\Theta_H(u^2)=
+ 1+\sum_{0\ne b\in\Z^d}\exp(-\pi b^t M^{-1}b/u^2)=1+\varepsilon.
+\]
+Bounding the sum by a product of one-dimensional series and using $n^2\ge |n|$ gives $0\le\varepsilon\le B_H$. In \eqref{eq:split} the order $m+1$ is absent by parity. For $y=u\log t\ge0$, the exponential series from $m+2$ onward is bounded by $y^{m+2}\e^y/(m+2)!$. Since $\e^y\le t$, the analytic factor $u^{-m}\Lambda_E(1+u)$ differs from $c_m$ by at most $A_m u^2$. Multiplication proves \eqref{eq:error}. Both errors tend to zero, and $c_m\ne0$, giving the limit.
+\end{proof}
+
+\paragraph{What survives a change of lattice.}
+For a finite-index sublattice $H'\subset H$ of index $h$, $R_{H'}=h^2 R_H$. The Poisson prefactor cancels this change. In particular $2H$ has index $2^d$ but the normalized leading term is unchanged. A conclusion about rank cannot be promoted to a claim that the supplied points generate the whole group.
+
+\paragraph{Consequences for the full lattice.}
+With $H=E(\Q)/E(\Q)_{\rm tors}$ and W, the exponent is zero, all admissible $\mu_j$ below $r$ vanish, and $\mu_r\ne0$. Conversely these conditions with admissible $r$ imply rank equality by \eqref{eq:split}. In that case
+\[
+ \lim_{u\downarrow0} P_H(u)=\frac{2\mu_r}{r!}
+ =\frac{\sqrt N}{2\pi}\frac{L^{(r)}(E,1)}{r!}.
+\]
+Dividing by the completion factor restores the ordinary leading coefficient. This calculation does not evaluate it in terms of periods, the regulator, Tamagawa numbers and the Tate--Shafarevich group.
+
+\section{A rank-two test at conductor 389}
+Consider the curve and points
+\begin{equation}
+ E:\ y^2+y=x^3+x^2-2x,\qquad P=(0,0),\quad Q=(1,0).
+\end{equation}
+Its invariants are $b_2=4$, $b_4=-4$, $b_6=1$, $b_8=-3$, $c_4=112$ and $\Delta=389$. The prime discriminant gives a minimal model with multiplicative reduction only at $389$, hence $N=389$. Here $c_6=-856$, and $-c_6\equiv78\pmod{389}$ is a square by Euler's criterion. The reduction is split, so the local sign at $389$ is $-1$ and the real sign is $-1$. Thus $w=+1$ \cite{silver,lmfdb}.
+
+\subsection{A lower bound from reductions}
+Counting points including infinity gives $9$, $13$ and $16$ at $5$, $7$ and $11$, respectively. The first two counts exclude torsion. For any prime $\ell$ different from $5,7$ use prime-to-characteristic injectivity at both primes, for $\ell=5$ use $7$, and for $\ell=7$ use $5$.
+At $11$ the only affine doubles are $(3,5),(6,4),(6,6)$. To reproduce this list, for every affine point with $2y+1\ne0$ compute
+\[
+ b=(3x^2+2x-2)/(2y+1),\quad x'=b^2-1-2x,\quad y'=-1-y+b(x-x').
+\]
+A vertical tangent doubles to infinity. None of $P,Q,P+Q=(-2,-1)$ reduces to a double. Their first two classes are independent modulo $2$. Any integral dependence can be divided by the common power of two in its coefficients because the group is torsion free. The resulting relation contradicts the reduction. Thus $d=2$.
+
+\subsection{Enclosing the analytic moment}
+Set $M_0=96$, $T=100$ and $b=3/10<\alpha$. At every good prime $p\le M_0$ use $a_p=p+1-\#E(\mathbb F_p)$, multiplicativity and $a_{p^j}=a_p a_{p^{j-1}}-p a_{p^{j-2}}$ for $j\ge2$. The first twelve values starting at $n=1$ are
+\[
+ 1,-2,-2,2,-3,4,-5,0,1,6,-4,-4 .
+\]
+The Hasse bound and Euler factors give $|a_n|\le\tau(n)\sqrt n\le n^2$, including the multiplicative prime. Here $\tau$ counts positive divisors. We enclose
+\begin{equation}
+ \mu_2=\sum_{n\ge1}a_n\int_1^\infty \e^{-\alpha nt}(\log t)^2\dd t .
+\end{equation}
+For $U\ge1$ use $(\log t)^2\le t^2$ and integrate $t^2\e^{-bnt}$ explicitly. With $q_0=3/4>\e^{-b}$, each absolute term above $U$ is bounded by
+\[
+ n q_0^{nU} F(U),\qquad F(U)=U^2/b+2U/b^2+2/b^3 .
+\]
+Consequently the combined error of cutting off the series after $M_0$ and the integral at $T$ is bounded above by
+\begin{equation}
+ F(1)q_0^{M_0+1}\left(\frac{M_0+1}{1-q_0}+\frac{q_0}{(1-q_0)^2}\right)
+ +F(T)\frac{q_0^T}{(1-q_0^T)^2}<10^{-6}.
+ \label{eq:tail}
+\end{equation}
+This bound allows double counting in the far corner.
+
+\subsection{Rational interval arithmetic}
+On a mesh cell $[v,v+1/J]$ the integrand before multiplication by $a_n$ lies between
+\[
+ \e^{-\alpha n(v+1/J)}\log^2v
+ \quad\text{and}\quad \e^{-\alpha nv}\log^2(v+1/J).
+\]
+Multiply by $1/J$ and by $a_n$, reversing endpoints for a negative coefficient. The script encloses $\alpha$ by $[0.31857014096674,0.31857014096675]$ using Machin's formula for $\pi$ with alternating bounds and rational squaring. It bounds $\exp(-\alpha/J)$ by alternating Taylor polynomials of degrees 15 and 16 and advances its powers with outward rounding to multiples of $10^{-40}$.
+
+For logarithms write $v=2^j y$ with $1\le y\le2$ and $z=(y-1)/(y+1)$. Use $\log v=j\log 2+\log y$ and enclose both logarithms by
+\[
+ 0\le \log y-2\sum_{i=0}^{17}\frac{z^{2i+1}}{2i+1}
+ \le\frac{2z^{37}}{37(1-z^2)}\le\frac{9z^{37}}{148}.
+\]
+All operations use integer or rational arithmetic. The intervals in Table~\ref{tab:results} include \eqref{eq:tail} and are rounded outward once more for display.
+\begin{table}[ht]
+\centering
+\caption{Enclosures of the second half-Mellin moment for $389.\mathrm{a}1$.}\label{tab:results}
+\begin{tabular}{rrrr}\toprule
+$J$ & Cells & Lower endpoint & Upper endpoint\\\midrule
+32 & 3,168 & 2.275810 & 2.490733\\
+128 & 12,672 & 2.356638 & 2.410361\\\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Conclusions from the certificate}
+As $w=+1$ and $\mu_2>0$, the analytic order is either zero or two. The classical rank theorem in analytic order zero \cite{wiles} would force $r=0$ in the first case, contradicting the two independent points. Therefore $m=2$ without W. In particular $\mu_0=0$ follows exactly. It has not been inferred from rounding a small number. Since $c_2=\mu_2$, the ordinary leading Taylor coefficient is
+\[
+ L''(E,1)/2=\alpha\mu_2\in(0.750,0.769).
+\]
+The tabulated value near $0.7593165$ \cite{lmfdb} is a consistency check only.
+
+Invoking W now gives $r=2$ and $r-d=0$. The example illustrates why the external premise and the interval estimate play different roles. W relates the two ranks, while the numerical enclosure bounds the analytic order. Neither certifies the subgroup index. For larger $d$, interval overestimation and the size of the input point set may limit the method. An inconclusive interval must be refined or left undecided.
+
+\begingroup\small
+\section*{Data, code and disclosures}
+The curve and both rational points are specified above. The accompanying Python source \texttt{certificate\_389.py} and its output \texttt{results.txt} reproduce the point counts, reduction test and interval calculation using only the Python standard library. No external dataset is read. No human participants, animals or personal datasets are involved.
+
+\paragraph{Related work.} The author's earlier manuscript \cite{prior} develops the full-lattice exponent. This article treats a subgroup, gives an explicit approximation error, and constructs a rational certificate at conductor 389. The formal checks cited in \cite{mit} concern the external theorem, not this article or its software.
+\paragraph{AI assistance.} OpenAI ChatGPT assisted in developing the subgroup estimates, designing and implementing the interval calculation, analysing its output, checking sources, drafting and typesetting. The original full-lattice formulation is documented in \cite{prior}.
+
+\begin{thebibliography}{9}\small\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+\bibitem{prior} Chaudhari DS. 2026. \emph{Anatomy of rank equality: height theta function, modular kernel moments, and the rank residual in the Birch and Swinnerton-Dyer problem}. Author manuscript, v7, equations E28--E40.
+\bibitem{lmfdb} The LMFDB Collaboration. Elliptic curve 389.a1 over $\Q$. \url{https://www.lmfdb.org/EllipticCurve/Q/389/a/1} (accessed 26 December 2026).
+\bibitem{oai} OpenAI. 2026. \emph{On the Birch and Swinnerton-Dyer conjecture for elliptic curves over $\Q$}. 19 December, family 386. \href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/docs/386.md}{Formal scope and manuscript links at revision 25d68c071b48}.
+\bibitem{mit} Sutherland AV. 2026. Lean exports of OpenAI's proofs of weak BSD and related results. MIT, updated 24 December. \url{https://math.mit.edu/~drew/openai-bsd/}.
+\bibitem{mod} Breuil C, Conrad B, Diamond F, Taylor R. 2001. On the modularity of elliptic curves over $\Q$: wild 3-adic exercises. \emph{J. Amer. Math. Soc.} \textbf{14}, 843--939. \href{https://doi.org/10.1090/S0894-0347-01-00370-8}{doi:10.1090/S0894-0347-01-00370-8}.
+\bibitem{silver} Silverman JH. 2009. \emph{The arithmetic of elliptic curves}, 2nd ed. New York, NY: Springer.
+\bibitem{wiles} Wiles A. 2006. The Birch and Swinnerton-Dyer conjecture. In \emph{The Millennium Prize Problems}, pp. 31--41. Clay Mathematics Institute. \href{https://www.claymath.org/wp-content/uploads/2022/05/birchswin.pdf}{Clay problem description, theorem on p. 4 of the online text}.
+\end{thebibliography}
+\endgroup
+\clearpage
+\appendix
+\nolinenumbers
+\section{Formal verification of selected substatements}
+\noindent\textbf{Verification record: 6/6 compiled checks passed.} The source was compiled on 26 December 2026 in an isolated Lean 4 project, using Lean 4.19.0 (compiler revision \texttt{6caaee842e94}) and the pinned Mathlib revision below. Each file was checked independently using \texttt{lake env lean} and audited using \texttt{\#print axioms}.
+\begin{description}\small
+\item[Source commit] \texttt{019c3827c4479b8317e620180b2ddd508a36a5d7}
+\item[Mathlib revision] \texttt{c44e0c8ee63ca166450922a373c7409c5d26b00b}
+\item[Execution] GitHub Actions run 51950281720, job 160620424645 (private author archive; the raw Lean files accompany this review package). Both RH and BSD jobs concluded successfully.
+\item[Axiom audit] Only the listed standard axioms were used: \texttt{propext}, \texttt{Quot.sound} and, where noted, \texttt{Classical.choice}. No successful declaration depends on \texttt{sorryAx}.
+\end{description}
+\noindent\textbf{Scope.} The analytic statements in Theorems 1--2, including modularity and Mellin correspondence, functional equation and moment expansion, order of vanishing, height and Poisson estimates, lattice-index and limit arguments, finite-field and rational enclosure algorithms, and the invocation of the external rank-equality theorem, remain outside this certification. The 16 analytical dependency entries in the research registry are not certified by these scalar checks. The conductor-389 Python interval calculation is distinct computational evidence, not a Lean proof of the full manuscript or the general conjecture.
+\paragraph{Attribution.} OpenAI ChatGPT prepared the formal substatement translations, proof scripts and CI configuration, and checked the execution logs. This supplements the AI-assistance declaration in the main manuscript. It does not transfer the external formal theorem into this project.
+\subsection{Certified statements and their scope}
+\par\noindent\textbf{\texttt{BSD\_L01}} --- Natural-number missing-rank bound conditional on rank equality. \emph{Theorem 1, Eq. (2).} \textbf{PASS.} Dependencies: \texttt{propext}, \texttt{Quot.sound}.
+\par\noindent\textbf{\texttt{BSD\_L02}} --- Equality at a matching upper and lower bound. \emph{Theorem 1, Eq. (2).} \textbf{PASS.} Dependencies: \texttt{propext}, \texttt{Quot.sound}.
+\par\noindent\textbf{\texttt{BSD\_L03}} --- Integer rank-residual difference. \emph{Section 1.} \textbf{PASS.} Dependencies: \texttt{propext}, \texttt{Quot.sound}.
+\par\noindent\textbf{\texttt{BSD\_L04}} --- Consistency of lower and upper rank bounds. \emph{Theorem 1, Eq. (2).} \textbf{PASS.} Dependencies: \texttt{propext}, \texttt{Quot.sound}.
+\par\noindent\textbf{\texttt{BSD\_L05}} --- Scalar product-error decomposition. \emph{Theorem 2, Eq. (5).} \textbf{PASS.} Dependencies: \texttt{propext}, \texttt{Quot.sound}, \texttt{Classical.choice}.
+\par\noindent\textbf{\texttt{BSD\_L06}} --- Scalar product-error estimate under explicit error bounds. \emph{Theorem 2, Eq. (5).} \textbf{PASS.} Dependencies: \texttt{propext}, \texttt{Quot.sound}, \texttt{Classical.choice}.
+\clearpage
+\subsection{Exact certified Lean source listings}
+The following source is reproduced from the checked Git commit. Display wrapping does not modify the underlying files. Each file includes its own axiom-audit command.
+\par\noindent\textbf{\texttt{BSD\_L01.lean}}
+\begin{lstlisting}[style=certlean]
+import Mathlib
+set_option autoImplicit false
+theorem BSD_L01 (r m d k : ℕ) (h : r = m) (hd : d ≤ r) (hk : m ≤ k) : r-d ≤ k-d := by omega
+#print axioms BSD_L01
+\end{lstlisting}
+\par\noindent\textbf{\texttt{BSD\_L02.lean}}
+\begin{lstlisting}[style=certlean]
+import Mathlib
+set_option autoImplicit false
+theorem BSD_L02 (r m d : ℕ) (h : r = m) (hd : d ≤ r) (hk : m ≤ d) : r = d := by omega
+#print axioms BSD_L02
+\end{lstlisting}
+\par\noindent\textbf{\texttt{BSD\_L03.lean}}
+\begin{lstlisting}[style=certlean]
+import Mathlib
+set_option autoImplicit false
+theorem BSD_L03 (m r d : ℤ) : (m-d)-(m-r) = r-d := by ring
+#print axioms BSD_L03
+\end{lstlisting}
+\par\noindent\textbf{\texttt{BSD\_L04.lean}}
+\begin{lstlisting}[style=certlean]
+import Mathlib
+set_option autoImplicit false
+theorem BSD_L04 (r m d k : ℕ) (hr : r = m) (hd : d ≤ r) (hk : m ≤ k) : d ≤ k := by omega
+#print axioms BSD_L04
+\end{lstlisting}
+\par\noindent\textbf{\texttt{BSD\_L05.lean}}
+\begin{lstlisting}[style=certlean]
+import Mathlib
+set_option autoImplicit false
+theorem BSD_L05 (c e u : ℝ) : (1+e)*(c+u)-c = c*e+(1+e)*u := by ring
+#print axioms BSD_L05
+\end{lstlisting}
+\par\noindent\textbf{\texttt{BSD\_L06.lean}}
+\begin{lstlisting}[style=certlean]
+import Mathlib
+set_option autoImplicit false
+theorem BSD_L06 (c e u B A : ℝ) (he : 0 ≤ e) (heB : e ≤ B) (hu : abs u ≤ A) (hA : 0 ≤ A) :
+    abs ((1+e)*(c+u)-c) ≤ abs c * B+(1+B)*A := by
+  rw [show (1+e)*(c+u)-c = c*e+(1+e)*u by ring]
+  calc
+    abs (c*e+(1+e)*u) ≤ abs (c*e) + abs ((1+e)*u) := abs_add_le _ _
+    _ = abs c * e+(1+e)*abs u := by
+      rw [abs_mul, abs_mul, abs_of_nonneg he, abs_of_nonneg (by linarith : 0 ≤ 1+e)]
+    _ ≤ abs c * B+(1+B)*A := by
+      exact add_le_add (mul_le_mul_of_nonneg_left heB (abs_nonneg c))
+        (mul_le_mul (by linarith) hu (abs_nonneg u) (by linarith))
+#print axioms BSD_L06
+\end{lstlisting}
+\end{document}
