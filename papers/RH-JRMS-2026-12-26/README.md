@@ -1,15 +1,15 @@
 # RH / JRMS: complete dependency coverage register (26 December 2026)
 Source: [RH_JRMS.pdf](https://chatgpt.com/library?file_id=libfile_d4eb4bd837b0819191d2b6db17bb0c0b), SHA256 5c7c564e8d0820336e1b326710779419f8746b15d591a25903a8fa4d400b9284.
-Original six-script package [RH_BSD_certification.zip](https://chatgpt.com/library?file_id=libfile_1296d99986288191b496033b37604293), SHA256 5e6d2b33ba25764b4fc97649b3bc20b77ac11556a5c1fdca2e1eb18c3f66a7b0. Original RH-L01–03 statements preserved. New check sources formalize substatements, NOT full theorems. Each compiled separately; no admission. Status until logs: NOT RUN.
+Original six-script package [RH_BSD_certification.zip](https://chatgpt.com/library?file_id=libfile_1296d99986288191b496033b37604293), SHA256 5e6d2b33ba25764b4fc97649b3bc20b77ac11556a5c1fdca2e1eb18c3f66a7b0. Original RH-L01–03 statements preserved. New check sources formalize substatements, NOT full theorems. Each compiled separately; see verified execution log in RUN_2026-12-26.md.
 | ID | Manuscript location and actual obligation | Formal status |
 |---|---|---|
-| RH-L01 | historical counterpart product | source prepared |
-| RH-L02 | eq (1) nonnegative summand numerator | source prepared |
-| RH-L03 | positive weight zero rigidity | source prepared |
-| RH-L04 | theorem 1, squared moduli A±x | source prepared |
-| RH-L05 | theorem 2, X=x² (given real component/norm formulas) | source prepared |
-| RH-L06 | eq (7) rational pair sum equality, nonzero denominators | source prepared |
-| RH-L07 | eq (7) 2x²≤x | source prepared |
+| RH-L01 | historical counterpart product | COMPILED; axiom audit PASS (51949571380) |
+| RH-L02 | eq (1) nonnegative summand numerator | COMPILED; axiom audit PASS (51949571380) |
+| RH-L03 | positive weight zero rigidity | COMPILED; axiom audit PASS (51949571380) |
+| RH-L04 | theorem 1, squared moduli A±x | COMPILED; axiom audit PASS (51949571380) |
+| RH-L05 | theorem 2, X=x² (given real component/norm formulas) | COMPILED; axiom audit PASS (51949571380) |
+| RH-L06 | eq (7) rational pair sum equality, nonzero denominators | COMPILED; axiom audit PASS (51949571380) |
+| RH-L07 | eq (7) 2x²≤x | COMPILED; axiom audit PASS (51949571380) |
 | RH-A01 | completed xi definition; functional/conjugation symmetries and zero set correspondence | dependency unformalized |
 | RH-A02 | eq (1) convergence via Riemann–von Mangoldt and dyadic estimates | unformalized |
 | RH-A03 | eq (4) Hadamard logarithmic derivative, zeta/Gamma limits, absolute convergence | external classical identity not yet imported |

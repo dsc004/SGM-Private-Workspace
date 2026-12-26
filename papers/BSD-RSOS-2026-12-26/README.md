@@ -1,14 +1,14 @@
 # BSD / RSOS: complete dependency coverage register (26 December 2026)
 Source: [BSD_RSOS.pdf](https://chatgpt.com/library?file_id=libfile_3df136586f8c8191b514fa2fd8d68fe4), SHA256 b6cfc1f788dafe0112f11ca1171b70efa3d48ab6e6e4b819a01694d5499a5e54.
-Original [certification package](https://chatgpt.com/library?file_id=libfile_1296d99986288191b496033b37604293), SHA256 5e6d2b33ba25764b4fc97649b3bc20b77ac11556a5c1fdca2e1eb18c3f66a7b0. Existing L01–03 statements preserved. Source prepared ≠ certified.
+Original [certification package](https://chatgpt.com/library?file_id=libfile_1296d99986288191b496033b37604293), SHA256 5e6d2b33ba25764b4fc97649b3bc20b77ac11556a5c1fdca2e1eb18c3f66a7b0. Existing L01–03 statements preserved. All six listed elementary checks now compiled and passed their axiom audit; see RUN_2026-12-26.md.
 | ID | Manuscript location and actual obligation | Formal status |
 |---|---|---|
-| BSD-L01 | theorem 1 eq (2) missing rank bound assuming W | source prepared |
-| BSD-L02 | theorem 1 k=d equality assuming W | source prepared |
-| BSD-L03 | rank residual difference | source prepared |
-| BSD-L04 | theorem 1 d≤k from W and bounds | source prepared |
-| BSD-L05 | theorem 2 product decomposition (5) | source prepared |
-| BSD-L06 | theorem 2 product error bound under scalar error hypotheses | source prepared |
+| BSD-L01 | theorem 1 eq (2) missing rank bound assuming W | COMPILED; axiom audit PASS (51950281720) |
+| BSD-L02 | theorem 1 k=d equality assuming W | COMPILED; axiom audit PASS (51950281720) |
+| BSD-L03 | rank residual difference | COMPILED; axiom audit PASS (51950281720) |
+| BSD-L04 | theorem 1 d≤k from W and bounds | COMPILED; axiom audit PASS (51950281720) |
+| BSD-L05 | theorem 2 product decomposition (5) | COMPILED; axiom audit PASS (51950281720) |
+| BSD-L06 | theorem 2 product error bound under scalar error hypotheses | COMPILED; axiom audit PASS (51950281720) |
 | BSD-A01 | elliptic curve Mordell–Weil finiteness, rank and independent subgroup dimension | unformalized/classical dependency |
 | BSD-A02 | modularity and exact Mellin representation (1) | external dependency not imported |
 | BSD-A03 | functional equation, parity, t→1/t and exponential moment expansion (3) | unformalized |
