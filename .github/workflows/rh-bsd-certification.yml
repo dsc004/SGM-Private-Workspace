@@ -1,0 +1,60 @@
+name: RH BSD private lemma certification
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'papers/RH-JRMS-2026-12-26/lean/**'
+      - 'papers/BSD-RSOS-2026-12-26/lean/**'
+      - '.github/workflows/rh-bsd-certification.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  certify:
+    name: ${{ matrix.paper }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        paper: [RH-JRMS-2026-12-26, BSD-RSOS-2026-12-26]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: leanprover/lean-action@841eaf6e2f0625d0822542fb7d8c2ebde453927c
+        with:
+          lake-package-directory: papers/${{ matrix.paper }}/lean
+          auto-config: 'false'
+          use-mathlib-cache: 'true'
+          use-github-cache: 'false'
+          build: 'false'
+          test: 'false'
+          lint: 'false'
+      - name: Compile and inspect each actual proof separately
+        working-directory: papers/${{ matrix.paper }}/lean
+        shell: bash
+        run: |
+          set -uo pipefail
+          lean --version
+          git rev-parse HEAD
+          fail=0
+          count=0
+          for f in checks/*.lean; do
+            id="$(basename "$f" .lean)"
+            count=$((count+1))
+            printf '\n--- %s ---\n' "$id"
+            if lake env lean "$f" > "$id.log" 2>&1; then
+              cat "$id.log"
+              if python3 -c 'import re,sys; s=open(sys.argv[1]).read(); a=re.findall(r"depends on axioms: \[([^\]]*)\]",s); allowed={"propext","Classical.choice","Quot.sound"}; ok=(len(a)==1 and set(x.strip() for x in a[0].split(",") if x.strip())<=allowed) or ("does not depend on any axioms" in s); sys.exit(not(ok and "sorryAx" not in s))' "$id.log"; then
+                echo "$id PASS — compiled, axiom audit passed"
+              else
+                echo "$id FAIL — axiom audit"; fail=1
+              fi
+            else
+              cat "$id.log"
+              echo "$id FAIL — compiler exit"; fail=1
+            fi
+          done
+          echo "Attempted $count independently; all manuscript analytical gates remain as listed in README."
+          exit "$fail"
