@@ -1,0 +1,34 @@
+{
+  "paper_key": "REPLACE_WITH_UNIQUE_KEY",
+  "title": "REPLACE_WITH_EXACT_PAPER_TITLE",
+  "figure_count": 1,
+  "table_count": 1,
+  "batch_slots": 10,
+  "total_limit_mb": 781.25,
+  "files": [
+    {
+      "path": "Main/Manuscript.pdf",
+      "designation": "Main Document"
+    },
+    {
+      "path": "Figures/Figure_01.png",
+      "designation": "Figure",
+      "number": 1,
+      "caption": "Figure 1. Replace with exact caption.",
+      "link_text": "Figure 1"
+    },
+    {
+      "path": "Tables/Table_01.csv",
+      "designation": "Table",
+      "number": 1,
+      "caption": "Table 1. Replace with exact caption.",
+      "link_text": "Table 1"
+    },
+    {
+      "path": "Supplementary/dataset.csv",
+      "designation": "Electronic supplementary material (ESM)",
+      "title": "Exact dataset title",
+      "description": "Describe contents and scope."
+    }
+  ]
+}

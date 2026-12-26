@@ -1,0 +1,38 @@
+exit 0 prepare rsos_tool_test_fixture/manifest.json --out rsos_tool_test_fixture/prepared 38 files prepared in 4 batches; 8,580,326 bytes. No files uploaded.
+Verify Word/PDF rendering before upload. Data accessibility, copyright, disclosure, authorship and final Submit require author confirmation.
+ 
+exit 0 reconcile rsos_tool_test_fixture/prepared/UPLOAD_REGISTER.json rsos_tool_test_fixture/simulated_receipt.csv --report rsos_tool_test_fixture/simulated_check.json {
+  "paper_key": "RSOS-263371-LOCAL-TEST",
+  "time": "2026-12-26T08:57:02.755047+00:00",
+  "expected": 38,
+  "observed": 38,
+  "issues": [],
+  "status": "OBSERVED_FILE_LIST_MATCH",
+  "scope": "Manifest names/designations/author-entered observations a 
+exit 2 reconcile rsos_tool_test_fixture/prepared/UPLOAD_REGISTER.json rsos_tool_test_fixture/prepared/PORTAL_RECEIPT_TEMPLATE.csv --report rsos_tool_test_fixture/unverified_check.json {
+  "paper_key": "RSOS-263371-LOCAL-TEST",
+  "time": "2026-12-26T08:57:02.891278+00:00",
+  "expected": 38,
+  "observed": 38,
+  "issues": [
+    "unconfirmed portal evidence: RSOS_Manuscript_Peer_Review.pdf",
+    "unconfirmed portal evidence: Figure_01 
+exit 2 proof 2ea4e695-f155-462a-9751-11d4ffb56747.pdf {
+  "pages_with_hash_mark_overflow": [
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51
+  ],
+  "note": "Inspect these pages for spreadsheet numeric overflow. Hash marks alone are not file checksums. This check is not a p 
+exit 2 prepare rsos_tool_test_fixture/bad_manifest.json --out rsos_tool_test_fixture/bad  PRECHECK STOP: Figure counts/numbering inconsistent: [1, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14].
+
+PASS 38 files, 4 batches, 17 exact table roundtrips, ESM byte preservation, matching simulated receipts, rejected unverified receipts, overflow detected, duplicates rejected.
+
+Conditional ZIP smoke test: PASS (37 entries; private waiver excluded).

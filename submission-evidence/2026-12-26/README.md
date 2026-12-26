@@ -1,0 +1,5 @@
+# Private journal submission evidence — 26 December 2026
+
+[Research evidence ZIP](Journal_Research_Evidence_2026-12-26.zip) contains 71 items: the RSOS receipt screenshot, 68-page compiled proof, locally retained scientific files and tables, the JRMS manuscript copies and archive registers. SHA-256: `1a40b06bdf02226de8c66b6b9971cb808dde42c37dafd0856d45f4fe2b511dd9`.
+
+RSOS-263371 was submitted 26 December 2026 and acknowledgement arrived. Waiver pending; no payment. The 17 Word tables are readable in proof pages 52–68; CSV preview artifacts on pages 42–51 do not invalidate the original data. The full private journal archive, including the actual signed waiver and raw journal correspondence, remains in the user's ChatGPT Library and is not copied into Git history. This mirror contains author-owned scientific material and the receipt evidence, not confidential correspondence. Do not publish or change repository visibility. Journal IDs are not DOIs; do not present them as citations or acceptance. See [submission policy](../../submission-tools/rsos/RSOS_BATCH_POLICY.md).
